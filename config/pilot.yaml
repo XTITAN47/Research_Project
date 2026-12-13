@@ -1,4 +1,5 @@
-# Small pilot for free-tier APIs: 1 world, 4 tasks, 10 steps per task.
+# Small pilot for free-tier APIs: 1 world, 3 or 4 tasks, 10 steps per task.
+# (The compose task only exists if the two one-step targets happen to fuse.)
 # Run with: grounded-agent run --config config/pilot.yaml
 # Settings for one full ablation study. Everything that affects results lives
 # here so a run can be reproduced from this file plus the seeds.

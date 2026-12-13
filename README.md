@@ -145,7 +145,7 @@ Look at a world first (free, no API calls):
 grounded-agent world 101 --show-rules
 ```
 
-Try the small pilot first (1 world, 4 tasks, a smaller budget for B):
+Try the small pilot first (1 world, 3 or 4 tasks, a smaller budget for B):
 
 ```powershell
 grounded-agent run --config config/pilot.yaml
