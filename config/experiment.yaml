@@ -1,0 +1,36 @@
+# Settings for one full ablation study. Everything that affects results lives
+# here so a run can be reproduced from this file plus the seeds.
+
+name: main-study
+
+# Which model from .env to use: "primary" or "small".
+model: primary
+
+# Each seed generates a different world with its own hidden rules.
+seeds: [101, 102, 103, 104, 105]
+
+# Arms to run. Only A and B are in this part of the project.
+arms: [A, B]
+
+world:
+  n_base_items: 12
+  n_types: 4
+  max_depth: 3
+  p_fuse_works: 0.45      # chance that a pair of types fuses at all
+  p_heat_works: 0.50      # chance that heating a type does anything
+  exception_rate: 0.12    # share of single recipes that break their type rule
+  type_noise: 0.15        # share of products whose type ignores the type rule
+
+curriculum:
+  depth1_tasks: 8
+  build_tasks: 10
+  compose_tasks: 6        # held out: never seen during the training families
+
+agent:
+  step_budget: 40         # real environment steps allowed per task
+
+compute_match:
+  # Arm B keeps revising its plan, with no feedback from the world, until it
+  # has spent token_budget tokens on the task or hit max_revisions.
+  token_budget: 50000
+  max_revisions: 40      # safety cap; B normally stops when its budget is used
